@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Slideshow Demo</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>JavaScript Slideshow</h1>
+        <p>Fast, accessible, with Cloudinary optimization</p>
+    </header>
+
+    <main>
+        <!-- Hero Slideshow -->
+        <section class="demo-section">
+            <h2>Hero Slideshow with Autoplay</h2>
+            <p>Pauses on hover. Use arrow keys or click dots to navigate.</p>
+
+            <div id="heroSlideshow" class="slideshow" role="region" aria-label="Featured content">
+                <div class="slides">
+                    <div class="slide active" role="group" aria-label="Slide 1 of 5">
+                        <img src="https://res.cloudinary.com/demo/image/upload/w_1200,h_500,c_fill,g_auto,q_auto,f_auto/samples/landscapes/nature-mountains.jpg" 
+                             alt="Mountain landscape">
+                        <div class="slide-content">
+                            <h2>Explore the Mountains</h2>
+                            <p>Discover breathtaking views and adventures</p>
+                        </div>
+                    </div>
+                    <div class="slide" role="group" aria-label="Slide 2 of 5">
+                        <img src="https://res.cloudinary.com/demo/image/upload/w_1200,h_500,c_fill,g_auto,q_auto,f_auto/samples/landscapes/beach-boat.jpg" 
+                             alt="Beach with boat">
+                        <div class="slide-content">
+                            <h2>Coastal Escapes</h2>
+                            <p>Relax by the water with stunning scenery</p>
+                        </div>
+                    </div>
+                    <div class="slide" role="group" aria-label="Slide 3 of 5">
+                        <img src="https://res.cloudinary.com/demo/image/upload/w_1200,h_500,c_fill,g_auto,q_auto,f_auto/samples/landscapes/architecture-signs.jpg" 
+                             alt="City architecture">
+                        <div class="slide-content">
+                            <h2>Urban Adventures</h2>
+                            <p>Experience vibrant city life and culture</p>
+                        </div>
+                    </div>
+                    <div class="slide" role="group" aria-label="Slide 4 of 5">
+                        <img src="https://res.cloudinary.com/demo/image/upload/w_1200,h_500,c_fill,g_auto,q_auto,f_auto/samples/landscapes/girl-urban-view.jpg" 
+                             alt="Urban viewpoint">
+                        <div class="slide-content">
+                            <h2>City Views</h2>
+                            <p>Find the perfect vantage point</p>
+                        </div>
+                    </div>
+                    <div class="slide" role="group" aria-label="Slide 5 of 5">
+                        <img src="https://res.cloudinary.com/demo/image/upload/w_1200,h_500,c_fill,g_auto,q_auto,f_auto/samples/landscapes/landscape-panorama.jpg" 
+                             alt="Panoramic landscape">
+                        <div class="slide-content">
+                            <h2>Wide Open Spaces</h2>
+                            <p>Embrace the beauty of nature</p>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="nav-btn prev" aria-label="Previous slide">‹</button>
+                <button class="nav-btn next" aria-label="Next slide">›</button>
+                <div class="dots"></div>
+                <div class="autoplay-indicator">
+                    <span class="status">Playing</span>
+                </div>
+            </div>
+
+            <div class="keyboard-hints">
+                <span><kbd>←</kbd> <kbd>→</kbd> Navigate</span>
+                <span><kbd>Space</kbd> Pause/Play</span>
+            </div>
+        </section>
+
+        <!-- Product Tour Slideshow -->
+        <section class="demo-section">
+            <h2>Product Tour (No Autoplay)</h2>
+            <p>Manual navigation only. Great for step-by-step walkthroughs.</p>
+
+            <div id="productSlideshow" class="slideshow slideshow-compact" role="region" aria-label="Product tour">
+                <div class="slides">
+                    <div class="slide active" role="group">
+                        <img src="https://res.cloudinary.com/demo/image/upload/w_800,h_450,c_fill,g_auto,q_auto,f_auto/cld-sample.jpg" 
+                             alt="Step 1">
+                        <div class="slide-content slide-content-bottom">
+                            <h3>Step 1: Upload Your Images</h3>
+                            <p>Drag and drop or use our upload widget</p>
+                        </div>
+                    </div>
+                    <div class="slide" role="group">
+                        <img src="https://res.cloudinary.com/demo/image/upload/w_800,h_450,c_fill,g_auto,q_auto,f_auto/samples/food/spices.jpg" 
+                             alt="Step 2">
+                        <div class="slide-content slide-content-bottom">
+                            <h3>Step 2: Apply Transformations</h3>
+                            <p>Resize, crop, and enhance with URL parameters</p>
+                        </div>
+                    </div>
+                    <div class="slide" role="group">
+                        <img src="https://res.cloudinary.com/demo/image/upload/w_800,h_450,c_fill,g_auto,q_auto,f_auto/samples/bike.jpg" 
+                             alt="Step 3">
+                        <div class="slide-content slide-content-bottom">
+                            <h3>Step 3: Deliver Optimized</h3>
+                            <p>Automatic format and quality optimization</p>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="nav-btn prev" aria-label="Previous">‹</button>
+                <button class="nav-btn next" aria-label="Next">›</button>
+                <div class="dots"></div>
+            </div>
+        </section>
+
+        <!-- Testimonials -->
+        <section class="demo-section">
+            <h2>Testimonials Carousel</h2>
+            <p>Text-focused slideshow with minimal imagery.</p>
+
+            <div id="testimonialSlideshow" class="slideshow slideshow-testimonial" role="region" aria-label="Customer testimonials">
+                <div class="slides">
+                    <div class="slide active" role="group">
+                        <div class="testimonial-card">
+                            <img src="https://res.cloudinary.com/demo/image/upload/w_80,h_80,c_thumb,g_face,r_max,q_auto,f_auto/samples/people/smiling-man.jpg" 
+                                 alt="John D." class="testimonial-avatar">
+                            <blockquote>
+                                "This slideshow component transformed our homepage. Fast, accessible, and easy to customize."
+                            </blockquote>
+                            <cite>— John D., Web Developer</cite>
+                        </div>
+                    </div>
+                    <div class="slide" role="group">
+                        <div class="testimonial-card">
+                            <img src="https://res.cloudinary.com/demo/image/upload/w_80,h_80,c_thumb,g_face,r_max,q_auto,f_auto/samples/people/kitchen-bar.jpg" 
+                                 alt="Sarah M." class="testimonial-avatar">
+                            <blockquote>
+                                "The Cloudinary integration makes image optimization effortless. Our page load times dropped by 60%."
+                            </blockquote>
+                            <cite>— Sarah M., Product Manager</cite>
+                        </div>
+                    </div>
+                    <div class="slide" role="group">
+                        <div class="testimonial-card">
+                            <img src="https://res.cloudinary.com/demo/image/upload/w_80,h_80,c_thumb,g_face,r_max,q_auto,f_auto/samples/people/bicycle.jpg" 
+                                 alt="Mike R." class="testimonial-avatar">
+                            <blockquote>
+                                "Finally, a slideshow that works for all users. The accessibility features are top-notch."
+                            </blockquote>
+                            <cite>— Mike R., Accessibility Consultant</cite>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="nav-btn prev" aria-label="Previous">‹</button>
+                <button class="nav-btn next" aria-label="Next">›</button>
+                <div class="dots"></div>
+            </div>
+        </section>
+
+        <!-- Code Example -->
+        <section class="demo-section">
+            <h2>Implementation</h2>
+            <details open>
+                <summary>View Code</summary>
+                <pre><code>// Initialize slideshow
+const hero = new Slideshow('#heroSlideshow', {
+    autoplay: true,
+    autoplayDelay: 5000,
+    loop: true
+});
+
+// Cloudinary URL helper
+function slideUrl(publicId, width, height) {
+    const cloud = 'your-cloud-name';
+    return `https://res.cloudinary.com/${cloud}/image/upload/` +
+           `w_${width},h_${height},c_fill,g_auto,q_auto,f_auto/${publicId}`;
+}</code></pre>
+            </details>
+        </section>
+    </main>
+
+    <footer>
+        <p>
+            Built with vanilla JavaScript and <a href="https://cloudinary.com">Cloudinary</a>.
+            <a href="https://cloudinary.com/users/register/free">Get a free account</a>
+        </p>
+    </footer>
+
+    <script src="slideshow.js"></script>
+    <script>
+        // Hero slideshow with autoplay
+        const heroSlideshow = new Slideshow('#heroSlideshow', {
+            autoplay: true,
+            autoplayDelay: 5000,
+            loop: true,
+            keyboard: true
+        });
+
+        // Product tour - no autoplay
+        const productSlideshow = new Slideshow('#productSlideshow', {
+            autoplay: false,
+            loop: true,
+            keyboard: false
+        });
+
+        // Testimonials with slower autoplay
+        const testimonialSlideshow = new Slideshow('#testimonialSlideshow', {
+            autoplay: true,
+            autoplayDelay: 7000,
+            loop: true,
+            keyboard: false
+        });
+    </script>
+</body>
+</html>

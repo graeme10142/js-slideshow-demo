@@ -1,0 +1,428 @@
+/* ==========================================
+   Base Styles
+   ========================================== */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px;
+    background: #f0f4f8;
+}
+
+/* ==========================================
+   Header
+   ========================================== */
+header {
+    text-align: center;
+    padding: 40px 20px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border-radius: 12px;
+    margin-bottom: 30px;
+}
+
+header h1 {
+    margin: 0 0 10px;
+    font-size: 2rem;
+}
+
+header p {
+    margin: 0;
+    opacity: 0.9;
+}
+
+/* ==========================================
+   Demo Sections
+   ========================================== */
+.demo-section {
+    background: white;
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 25px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.demo-section h2 {
+    margin: 0 0 10px;
+    font-size: 1.3rem;
+    color: #1e293b;
+    border-bottom: 2px solid #667eea;
+    padding-bottom: 8px;
+}
+
+.demo-section > p {
+    color: #64748b;
+    margin-bottom: 20px;
+}
+
+/* ==========================================
+   Slideshow Component
+   ========================================== */
+.slideshow {
+    position: relative;
+    background: #111;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.slides {
+    position: relative;
+    aspect-ratio: 16 / 7;
+}
+
+.slideshow-compact .slides {
+    aspect-ratio: 16 / 9;
+}
+
+.slideshow-testimonial .slides {
+    aspect-ratio: auto;
+    min-height: 250px;
+}
+
+/* Individual Slide */
+.slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+
+.slide.active {
+    opacity: 1;
+    visibility: visible;
+    z-index: 1;
+}
+
+.slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Slide Content Overlay */
+.slide-content {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 60px 40px 40px;
+    background: linear-gradient(transparent, rgba(0,0,0,0.8));
+    color: white;
+}
+
+.slide-content h2,
+.slide-content h3 {
+    margin: 0 0 8px;
+    font-size: 1.8rem;
+}
+
+.slide-content p {
+    margin: 0;
+    opacity: 0.9;
+    font-size: 1.1rem;
+}
+
+.slide-content-bottom {
+    text-align: center;
+}
+
+.slide-content-bottom h3 {
+    font-size: 1.3rem;
+}
+
+/* ==========================================
+   Navigation Buttons
+   ========================================== */
+.nav-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 48px;
+    height: 48px;
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(4px);
+    border: none;
+    border-radius: 50%;
+    color: white;
+    font-size: 28px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+    z-index: 10;
+}
+
+.nav-btn:hover {
+    background: rgba(255,255,255,0.25);
+}
+
+.nav-btn:active {
+    transform: translateY(-50%) scale(0.95);
+}
+
+.nav-btn.prev {
+    left: 15px;
+}
+
+.nav-btn.next {
+    right: 15px;
+}
+
+/* ==========================================
+   Dot Indicators
+   ========================================== */
+.dots {
+    position: absolute;
+    bottom: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+    z-index: 10;
+}
+
+.dot {
+    width: 10px;
+    height: 10px;
+    background: rgba(255,255,255,0.4);
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+    padding: 0;
+}
+
+.dot:hover {
+    background: rgba(255,255,255,0.6);
+}
+
+.dot.active {
+    background: white;
+    transform: scale(1.2);
+}
+
+/* ==========================================
+   Autoplay Indicator
+   ========================================== */
+.autoplay-indicator {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    z-index: 10;
+}
+
+.autoplay-indicator .status {
+    display: inline-block;
+    padding: 4px 12px;
+    background: rgba(0,0,0,0.5);
+    backdrop-filter: blur(4px);
+    color: white;
+    font-size: 0.75rem;
+    border-radius: 20px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.autoplay-indicator .status.paused {
+    background: rgba(220,38,38,0.7);
+}
+
+/* ==========================================
+   Testimonial Variant
+   ========================================== */
+.slideshow-testimonial {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.testimonial-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+    text-align: center;
+    color: white;
+    min-height: 250px;
+}
+
+.testimonial-avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    border: 3px solid white;
+    margin-bottom: 20px;
+    object-fit: cover;
+}
+
+.testimonial-card blockquote {
+    margin: 0 0 15px;
+    font-size: 1.2rem;
+    font-style: italic;
+    max-width: 600px;
+    line-height: 1.6;
+}
+
+.testimonial-card cite {
+    font-style: normal;
+    opacity: 0.8;
+}
+
+.slideshow-testimonial .dots {
+    bottom: 20px;
+}
+
+.slideshow-testimonial .nav-btn {
+    background: rgba(0,0,0,0.2);
+}
+
+.slideshow-testimonial .nav-btn:hover {
+    background: rgba(0,0,0,0.3);
+}
+
+/* ==========================================
+   Keyboard Hints
+   ========================================== */
+.keyboard-hints {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    margin-top: 15px;
+    font-size: 0.85rem;
+    color: #64748b;
+}
+
+kbd {
+    display: inline-block;
+    padding: 2px 6px;
+    background: #e2e8f0;
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 0.85em;
+}
+
+/* ==========================================
+   Code Block
+   ========================================== */
+details {
+    margin-top: 15px;
+    background: #f1f5f9;
+    border-radius: 8px;
+    padding: 12px;
+}
+
+summary {
+    cursor: pointer;
+    font-weight: 600;
+    color: #667eea;
+}
+
+pre {
+    background: #1e293b;
+    color: #e2e8f0;
+    padding: 15px;
+    border-radius: 6px;
+    overflow-x: auto;
+    font-size: 0.85rem;
+    margin: 12px 0 0;
+}
+
+code {
+    font-family: 'Fira Code', Monaco, Consolas, monospace;
+}
+
+/* ==========================================
+   Footer
+   ========================================== */
+footer {
+    text-align: center;
+    padding: 30px 20px;
+    color: #64748b;
+    border-top: 1px solid #e2e8f0;
+    margin-top: 40px;
+}
+
+footer a {
+    color: #667eea;
+}
+
+/* ==========================================
+   Reduced Motion
+   ========================================== */
+@media (prefers-reduced-motion: reduce) {
+    .slide {
+        transition: none;
+    }
+    
+    .nav-btn,
+    .dot {
+        transition: none;
+    }
+}
+
+/* ==========================================
+   Responsive
+   ========================================== */
+@media (max-width: 600px) {
+    body {
+        padding: 10px;
+    }
+
+    header {
+        padding: 25px 15px;
+    }
+
+    header h1 {
+        font-size: 1.5rem;
+    }
+
+    .demo-section {
+        padding: 15px;
+    }
+
+    .slides {
+        aspect-ratio: 4 / 3;
+    }
+
+    .slide-content {
+        padding: 40px 20px 30px;
+    }
+
+    .slide-content h2 {
+        font-size: 1.3rem;
+    }
+
+    .slide-content p {
+        font-size: 0.95rem;
+    }
+
+    .nav-btn {
+        width: 40px;
+        height: 40px;
+        font-size: 24px;
+    }
+
+    .nav-btn.prev {
+        left: 10px;
+    }
+
+    .nav-btn.next {
+        right: 10px;
+    }
+
+    .keyboard-hints {
+        display: none;
+    }
+
+    .testimonial-card {
+        padding: 30px 20px;
+    }
+
+    .testimonial-card blockquote {
+        font-size: 1rem;
+    }
+}
